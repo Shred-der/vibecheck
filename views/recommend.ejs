@@ -1,0 +1,138 @@
+<%- include('partials/header') %>
+
+    <main>
+
+        <section class="recommend">
+
+            <div class="recommend__header">
+                <a href="/" class="recommend__back">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12" />
+                        <polyline points="12 19 5 12 12 5" />
+                    </svg>
+                    Back
+                </a>
+                <h2 class="recommend__title">Because you liked <span class="accent">"<%= query %>"</span></h2>
+                <p class="recommend__sub">Here's what plays next.</p>
+            </div>
+
+            <% if (tracks.length===0) { %>
+                <div class="empty-state">
+                    <p class="empty-state__text">Couldn't find similar tracks for this one. Try a more popular song.</p>
+                    <a href="/" class="btn">Try another</a>
+                </div>
+                <% } else { %>
+                    <div class="recommend__grid">
+                        <% tracks.forEach((track)=> { %>
+                            <div class="rec-card">
+
+                                <div class="rec-card__img-wrap">
+                                    <% if (track.image) { %>
+                                        <img class="rec-card__img" src="<%= track.image %>" alt="<%= track.name %>" />
+                                        <% } else { %>
+                                            <div class="rec-card__img rec-card__img--placeholder"></div>
+                                            <% } %>
+
+                                                <% if (track.preview_url) { %>
+                                                    <button class="rec-card__preview"
+                                                        data-preview="<%= track.preview_url %>"
+                                                        aria-label="Preview <%= track.name %>">
+                                                        <svg class="icon-play" xmlns="http://www.w3.org/2000/svg"
+                                                            width="20" height="20" viewBox="0 0 24 24"
+                                                            fill="currentColor">
+                                                            <polygon points="5 3 19 12 5 21 5 3" />
+                                                        </svg>
+                                                        <svg class="icon-pause" xmlns="http://www.w3.org/2000/svg"
+                                                            width="20" height="20" viewBox="0 0 24 24"
+                                                            fill="currentColor" style="display:none;">
+                                                            <rect x="6" y="4" width="4" height="16" />
+                                                            <rect x="14" y="4" width="4" height="16" />
+                                                        </svg>
+                                                    </button>
+                                                    <% } %>
+                                </div>
+
+                                <div class="rec-card__body">
+                                    <span class="rec-card__name">
+                                        <%= track.name %>
+                                    </span>
+                                    <span class="rec-card__artist">
+                                        <%= track.artist %>
+                                    </span>
+                                </div>
+
+                                <div class="rec-card__actions">
+                                    <a class="rec-card__spotify" href="<%= track.spotify_url %>" target="_blank"
+                                        rel="noopener">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13"
+                                            viewBox="0 0 24 24" fill="currentColor">
+                                            <path
+                                                d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z" />
+                                        </svg>
+                                        Spotify
+                                    </a>
+
+                                    <a class="rec-card__vibe"
+                                        href="/recommend?track=<%= encodeURIComponent(track.name) %>&amp;artist=<%= encodeURIComponent(track.artist) %>">
+                                        VibeCheck
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                            stroke-linecap="round" stroke-linejoin="round">
+                                            <line x1="5" y1="12" x2="19" y2="12" />
+                                            <polyline points="12 5 19 12 12 19" />
+                                        </svg>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                            <% }) %>
+                    </div>
+                    <% } %>
+
+        </section>
+
+    </main>
+
+    <script>
+        // 30 second preview player
+        let currentAudio = null;
+        let currentBtn = null;
+
+        document.querySelectorAll(".rec-card__preview").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const url = btn.dataset.preview;
+                const playIcon = btn.querySelector(".icon-play");
+                const pauseIcon = btn.querySelector(".icon-pause");
+
+                // If another track is playing, stop it
+                if (currentAudio && currentBtn !== btn) {
+                    currentAudio.pause();
+                    currentAudio.currentTime = 0;
+                    currentBtn.querySelector(".icon-play").style.display = "block";
+                    currentBtn.querySelector(".icon-pause").style.display = "none";
+                }
+
+                // Toggle current track
+                if (currentAudio && currentBtn === btn && !currentAudio.paused) {
+                    currentAudio.pause();
+                    playIcon.style.display = "block";
+                    pauseIcon.style.display = "none";
+                    return;
+                }
+
+                currentAudio = new Audio(url);
+                currentBtn = btn;
+                playIcon.style.display = "none";
+                pauseIcon.style.display = "block";
+
+                currentAudio.play();
+                currentAudio.addEventListener("ended", () => {
+                    playIcon.style.display = "block";
+                    pauseIcon.style.display = "none";
+                });
+            });
+        });
+    </script>
+
+    <%- include('partials/footer') %>

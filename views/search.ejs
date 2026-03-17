@@ -1,0 +1,43 @@
+<%- include('partials/header') %>
+
+<main>
+
+  <section class="search-results">
+
+    <div class="search-results__header">
+      <h2 class="search-results__title">Results for <span class="accent">"<%= query %>"</span></h2>
+      <p class="search-results__sub">Pick the exact song you want — we'll find what plays next.</p>
+    </div>
+
+    <% if (tracks.length === 0) { %>
+      <div class="empty-state">
+        <p class="empty-state__text">No tracks found for "<%= query %>". Try a different search.</p>
+        <a href="/" class="btn">Go back</a>
+      </div>
+    <% } else { %>
+      <ol class="search-list">
+        <% tracks.forEach((track) => { %>
+          <li class="search-item">
+            <div class="search-item__info">
+              <span class="search-item__name"><%= track.name %></span>
+              <span class="search-item__artist"><%= track.artist %></span>
+            </div>
+            
+              <a class="search-item__btn"
+              href="/recommend?track=<%= encodeURIComponent(track.name) %>&artist=<%= encodeURIComponent(track.artist) %>"
+            >
+              Find similar
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </a>
+          </li>
+        <% }) %>
+      </ol>
+    <% } %>
+
+  </section>
+
+</main>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,137 @@
+<%- include('partials/header') %>
+
+<main>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero__eyebrow">Find your next favourite song</div>
+    <h1 class="hero__title">VIBE<span class="accent">CHECK</span></h1>
+    <p class="hero__sub">Type a song you love. We'll find what plays next.</p>
+
+    <form class="search-form" action="/search" method="GET">
+      <div class="search-wrap">
+        <input
+          type="text"
+          name="q"
+          class="search-input"
+          placeholder="Search a song or artist..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="search-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Charts -->
+  <section class="charts">
+    <div class="charts__header">
+      <h2 class="charts__title">WHAT'S POPPING</h2>
+      <span class="charts__sub">Top tracks by country right now</span>
+    </div>
+
+    <div class="charts__grid">
+
+      <!-- Nigeria -->
+      <div class="chart-col">
+        <div class="chart-col__label">
+          <span class="flag">🇳🇬</span>
+          <span>Nigeria</span>
+        </div>
+        <ol class="track-list">
+          <% charts.nigeria.forEach((track, i) => { %>
+            <li class="track-item">
+              <span class="track-item__num"><%= i + 1 %></span>
+              <% if (track.image) { %>
+                <img class="track-item__img" src="<%= track.image %>" alt="<%= track.name %>" />
+              <% } else { %>
+                <div class="track-item__img track-item__img--placeholder"></div>
+              <% } %>
+              <div class="track-item__info">
+                <span class="track-item__name"><%= track.name %></span>
+                <span class="track-item__artist"><%= track.artist %></span>
+              </div>
+              <% if (track.spotify_url) { %>
+                <a class="track-item__link" href="<%= track.spotify_url %>" target="_blank" rel="noopener">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                  </svg>
+                </a>
+              <% } %>
+            </li>
+          <% }) %>
+        </ol>
+      </div>
+
+      <!-- US -->
+      <div class="chart-col">
+        <div class="chart-col__label">
+          <span class="flag">🇺🇸</span>
+          <span>United States</span>
+        </div>
+        <ol class="track-list">
+          <% charts.us.forEach((track, i) => { %>
+            <li class="track-item">
+              <span class="track-item__num"><%= i + 1 %></span>
+              <% if (track.image) { %>
+                <img class="track-item__img" src="<%= track.image %>" alt="<%= track.name %>" />
+              <% } else { %>
+                <div class="track-item__img track-item__img--placeholder"></div>
+              <% } %>
+              <div class="track-item__info">
+                <span class="track-item__name"><%= track.name %></span>
+                <span class="track-item__artist"><%= track.artist %></span>
+              </div>
+              <% if (track.spotify_url) { %>
+                <a class="track-item__link" href="<%= track.spotify_url %>" target="_blank" rel="noopener">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                  </svg>
+                </a>
+              <% } %>
+            </li>
+          <% }) %>
+        </ol>
+      </div>
+
+      <!-- UK -->
+      <div class="chart-col">
+        <div class="chart-col__label">
+          <span class="flag">🇬🇧</span>
+          <span>United Kingdom</span>
+        </div>
+        <ol class="track-list">
+          <% charts.uk.forEach((track, i) => { %>
+            <li class="track-item">
+              <span class="track-item__num"><%= i + 1 %></span>
+              <% if (track.image) { %>
+                <img class="track-item__img" src="<%= track.image %>" alt="<%= track.name %>" />
+              <% } else { %>
+                <div class="track-item__img track-item__img--placeholder"></div>
+              <% } %>
+              <div class="track-item__info">
+                <span class="track-item__name"><%= track.name %></span>
+                <span class="track-item__artist"><%= track.artist %></span>
+              </div>
+              <% if (track.spotify_url) { %>
+                <a class="track-item__link" href="<%= track.spotify_url %>" target="_blank" rel="noopener">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                  </svg>
+                </a>
+              <% } %>
+            </li>
+          <% }) %>
+        </ol>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<%- include('partials/footer') %>
